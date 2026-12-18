@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Konark Apartment</string>
+    <color name="stone">#12403A</color>
+    <color name="sun">#FFB61E</color>
+    <style name="App" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/stone</item>
+        <item name="android:colorAccent">@color/stone</item>
+        <item name="android:statusBarColor">@color/stone</item>
+        <item name="android:navigationBarColor">@color/stone</item>
+        <item name="android:windowBackground">@color/stone</item>
+    </style>
+</resources>

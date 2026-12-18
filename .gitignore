@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.jks
+camera-helper/settings.json
+android/.gradle/
+android/**/build/
+android/local.properties

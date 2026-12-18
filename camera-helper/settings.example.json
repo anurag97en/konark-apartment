@@ -1,0 +1,15 @@
+{
+  "app": "https://konark-app-production.up.railway.app",
+  "helperKey": "paste the key from the app: Gate > Cameras > Connect cameras",
+  "recorder": {
+    "address": "192.168.1.64",
+    "user": "viewer",
+    "password": "password of a Hikvision user that can only watch live view"
+  },
+  "cameras": [
+    { "name": "Parking", "channel": 1 },
+    { "name": "Floor 1", "channel": 2 },
+    { "name": "Floor 2", "channel": 3 },
+    { "name": "Floor 3", "channel": 4 }
+  ]
+}

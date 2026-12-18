@@ -1,0 +1,19 @@
+{
+  "name": "konark-apartment",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Konark Apartment: gate entry, maintenance and shared accounts in one app",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "web-push": "^4.0.0"
+  }
+}

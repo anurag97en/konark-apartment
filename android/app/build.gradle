@@ -1,0 +1,30 @@
+plugins { id 'com.android.application' }
+
+def appUrl = (System.getenv('APP_URL') ?: project.property('appUrl')).replaceAll('/+$', '')
+def keystore = System.getenv('KEYSTORE_FILE')
+
+android {
+    namespace 'in.konark.apartment'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'in.konark.apartment'
+        minSdk 24
+        targetSdk 34
+        versionCode((System.getenv('VERSION_CODE') ?: '1') as int)
+        versionName "1.${System.getenv('VERSION_CODE') ?: '0'}"
+        buildConfigField 'String', 'APP_URL', "\"${appUrl}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        if (keystore) release {
+            storeFile file(keystore)
+            storePassword System.getenv('KEYSTORE_PASSWORD')
+            keyAlias 'konark'
+            keyPassword System.getenv('KEYSTORE_PASSWORD')
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig keystore ? signingConfigs.release : signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError true; disable 'OldTargetApi', 'BatteryLife', 'SetJavaScriptEnabled', 'GradleDependency', 'AndroidGradlePluginVersion' }
+}
+dependencies { implementation 'androidx.core:core:1.13.1' }
