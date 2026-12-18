@@ -589,7 +589,7 @@ app.get(/.*/, (req, res) => res.set('Cache-Control', 'no-cache').sendFile('index
 
 app.use((err, req, res, next) => {
   const status = err.status ?? err.statusCode ?? 500;
-  if (status >= 500) console.error(err);
+  if (status >= 500 && !(err instanceof Refused)) console.error(err);
   if (res.headersSent) return res.end();
   res.status(status).json({ error: err instanceof Refused ? err.message : status === 413 ? 'That photo is too large.' : status >= 500 ? 'Something went wrong on the server. Try again in a minute.' : 'That request could not be read.' });
 });
