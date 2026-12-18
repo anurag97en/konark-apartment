@@ -35,7 +35,7 @@ export function Setup({ state }) {
     await post('/setup', { code: f.code, name: f.name, phone: f.phone, pin: f.pin, flatId: Number(f.flatId) || null, startMonth: f.startMonth, openingBalance: f.opening.trim() ? paise(f.opening, 'the money in hand') : 0 });
     bus.emit('signed-in');
   };
-  return html`<${Dark}><h1>Set up ${state.society}</h1><p class="lead">You will be the secretary. You can change everything except your setup code later.</p>
+  return html`<${Dark}><h1>Set up ${state.society}</h1><p class="lead">This makes you the secretary, who manages the accounts, flats and guard.</p>
     <${Form} button="Open the app" tone="sun" onSubmit=${save}>
       <${Input} label="Setup code" name="code" autocapitalize="characters" hint="The code you were given with the app." />
       <${Input} label="Your name" name="name" autocomplete="name" />
